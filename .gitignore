@@ -1,0 +1,4 @@
+data/raw/
+data/user-guide.pdf
+*.zip
+__pycache__/
