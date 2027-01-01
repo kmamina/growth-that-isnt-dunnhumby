@@ -1,0 +1,180 @@
+{
+  "engine": "duckdb 2.0.1",
+  "checks": [
+    {
+      "check": "weekly rows",
+      "sql": 102.0,
+      "python": 102.0,
+      "match": true
+    },
+    {
+      "check": "total sales (weekly)",
+      "sql": 8057463.08,
+      "python": 8057463.08,
+      "match": true
+    },
+    {
+      "check": "total baskets (weekly)",
+      "sql": 276484.0,
+      "python": 276484.0,
+      "match": true
+    },
+    {
+      "check": "stable 27-52 sales/week",
+      "sql": 84745.18,
+      "python": 84745.18,
+      "match": true
+    },
+    {
+      "check": "stable 79-102 avg basket",
+      "sql": 30.8422,
+      "python": 30.8422,
+      "match": true
+    },
+    {
+      "check": "naive y1 active hh/week",
+      "sql": 1099.1538,
+      "python": 1099.1538,
+      "match": true
+    },
+    {
+      "check": "inactive final 4w households",
+      "sql": 509.0,
+      "python": 509.0,
+      "match": true
+    },
+    {
+      "check": "inactive final 13w households",
+      "sql": 174.0,
+      "python": 174.0,
+      "match": true
+    },
+    {
+      "check": "inactive final 26w households",
+      "sql": 68.0,
+      "python": 68.0,
+      "match": true
+    },
+    {
+      "check": "stable_27_52 discount depth %",
+      "sql": 15.052,
+      "python": 15.05,
+      "match": true
+    },
+    {
+      "check": "stable_79_102 discount depth %",
+      "sql": 14.7504,
+      "python": 14.75,
+      "match": true
+    },
+    {
+      "check": "campaign pre_28d exposed sales/hh/wk",
+      "sql": 66.6719,
+      "python": 66.672,
+      "match": true
+    },
+    {
+      "check": "campaign pre_28d not_exposed sales/hh/wk",
+      "sql": 31.6951,
+      "python": 31.695,
+      "match": true
+    },
+    {
+      "check": "campaign during exposed sales/hh/wk",
+      "sql": 66.8298,
+      "python": 66.83,
+      "match": true
+    },
+    {
+      "check": "campaign during not_exposed sales/hh/wk",
+      "sql": 32.2134,
+      "python": 32.213,
+      "match": true
+    },
+    {
+      "check": "campaign post_1_28d exposed sales/hh/wk",
+      "sql": 62.7803,
+      "python": 62.78,
+      "match": true
+    },
+    {
+      "check": "campaign post_1_28d not_exposed sales/hh/wk",
+      "sql": 32.436,
+      "python": 32.436,
+      "match": true
+    },
+    {
+      "check": "campaign post_29_56d exposed sales/hh/wk",
+      "sql": 62.5392,
+      "python": 62.539,
+      "match": true
+    },
+    {
+      "check": "campaign post_29_56d not_exposed sales/hh/wk",
+      "sql": 32.4138,
+      "python": 32.414,
+      "match": true
+    },
+    {
+      "check": "segment households: High-value loyal",
+      "sql": 456.0,
+      "python": 456.0,
+      "match": true
+    },
+    {
+      "check": "segment % sales: High-value loyal",
+      "sql": 49.3521,
+      "python": 49.35,
+      "match": true
+    },
+    {
+      "check": "segment households: Loyal regular",
+      "sql": 781.0,
+      "python": 782.0,
+      "match": true
+    },
+    {
+      "check": "segment % sales: Loyal regular",
+      "sql": 29.1822,
+      "python": 29.24,
+      "match": true
+    },
+    {
+      "check": "segment households: Occasional / other active",
+      "sql": 697.0,
+      "python": 696.0,
+      "match": true
+    },
+    {
+      "check": "segment % sales: Occasional / other active",
+      "sql": 10.4383,
+      "python": 10.39,
+      "match": true
+    },
+    {
+      "check": "segment households: Deal-seeking (top-quintile d",
+      "sql": 392.0,
+      "python": 392.0,
+      "match": true
+    },
+    {
+      "check": "segment % sales: Deal-seeking (top-quintile d",
+      "sql": 9.0391,
+      "python": 9.04,
+      "match": true
+    },
+    {
+      "check": "segment households: Lapsing / inactive (no baske",
+      "sql": 174.0,
+      "python": 174.0,
+      "match": true
+    },
+    {
+      "check": "segment % sales: Lapsing / inactive (no baske",
+      "sql": 1.9883,
+      "python": 1.99,
+      "match": true
+    }
+  ],
+  "all_match": true
+}

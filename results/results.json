@@ -1,0 +1,621 @@
+{
+  "meta": {
+    "project": "The Growth That Isn't (Dunnhumby real-data version)",
+    "label": "Independent case study; real anonymised data; frequent shoppers only",
+    "source": "dunnhumby Source Files - The Complete Journey (see data/SOURCE_AND_TERMS.md)",
+    "definitions": {
+      "basket_trip": "one (household_key, basket_id) purchase occasion",
+      "sales_value": "dollars retailer receives; after retail_disc + coupon_match_disc, before coupon_disc (manufacturer coupon reimbursed)",
+      "shelf_value": "sales_value - retail_disc - coupon_match_disc (discounts stored negative)",
+      "customer_paid": "sales_value + coupon_disc",
+      "discount_depth_pct": "total discount magnitude / shelf_value, lines with shelf_value>0",
+      "active_household_week": "household with >=1 basket that week",
+      "inactive_final_Xw": "no basket in final X weeks (last basket week <= 102-X); 'going inactive', not churn",
+      "campaign_windows": "pre = 28 days before start; during = start..end; post4 = 1-28d after end; post8 = 29-56d after end; normalised per week",
+      "rfm": "recency = 102 - last basket week; frequency = baskets; monetary = sum(sales_value) over 102 weeks"
+    },
+    "limitations": [
+      "Frequent shoppers only: no new/one-time buyer or general churn claims.",
+      "Campaigns targeted, not randomised: associations only, no causal claims.",
+      "Demographics cover only part of households; coverage stated wherever used.",
+      "No costs: sales after discounts / discount depth only, never margin/profitability.",
+      "Early weeks reflect households entering the panel; growth claims must use stable/balanced comparisons."
+    ]
+  },
+  "inventory": {
+    "files": {
+      "transaction_data.csv": 2595732,
+      "product.csv": 92353,
+      "hh_demographic.csv": 801,
+      "campaign_desc.csv": 30,
+      "campaign_table.csv": 7208,
+      "coupon.csv": 124548,
+      "coupon_redempt.csv": 2318,
+      "causal_data.csv": 36786524
+    },
+    "households": 2500,
+    "baskets": 276484,
+    "weeks": [
+      1,
+      102
+    ],
+    "days": [
+      1,
+      711
+    ],
+    "products_in_transactions": 92339,
+    "stores": 582,
+    "total_sales_value": 8057463.08,
+    "total_shelf_value": 9463373.73,
+    "total_customer_paid": 8014851.54,
+    "demographic_households": 801,
+    "demographic_coverage_pct": 32.0,
+    "zero_quantity_lines": 14466,
+    "negative_quantity_lines": 0,
+    "zero_sales_lines": 18850,
+    "negative_sales_lines": 0,
+    "positive_retail_disc_lines_anomaly": 36,
+    "max_quantity_line": 89638,
+    "zero_sales_baskets": 942,
+    "note_zero_lines": "Zero-quantity/zero-sales lines kept in sales totals (they add $0); no negative quantity/sales lines exist, so no returns adjustment is possible or needed. Quantity is not used as a KPI (extreme values, e.g. weighed/fuel-type lines)."
+  },
+  "weekly": {
+    "first_seen_by_week": {
+      "by_week_4": {
+        "households": 448,
+        "pct": 17.9
+      },
+      "by_week_8": {
+        "households": 968,
+        "pct": 38.7
+      },
+      "by_week_13": {
+        "households": 1739,
+        "pct": 69.6
+      },
+      "by_week_26": {
+        "households": 2494,
+        "pct": 99.8
+      },
+      "by_week_39": {
+        "households": 2496,
+        "pct": 99.8
+      },
+      "by_week_52": {
+        "households": 2497,
+        "pct": 99.9
+      }
+    },
+    "median_first_seen_week": 11.0,
+    "period_averages": {
+      "weeks_1_13": {
+        "weeks": "1-13",
+        "sales_per_week": 29543.72,
+        "active_hh_per_week": 510.6,
+        "baskets_per_week": 1070.2,
+        "avg_basket_weighted": 27.6,
+        "baskets_per_active_hh": 2.096
+      },
+      "weeks_14_26": {
+        "weeks": "14-26",
+        "sales_per_week": 78903.78,
+        "active_hh_per_week": 1288.7,
+        "baskets_per_week": 2949.5,
+        "avg_basket_weighted": 26.75,
+        "baskets_per_active_hh": 2.289
+      },
+      "weeks_27_52": {
+        "weeks": "27-52",
+        "sales_per_week": 84745.18,
+        "active_hh_per_week": 1298.7,
+        "baskets_per_week": 2911.5,
+        "avg_basket_weighted": 29.11,
+        "baskets_per_active_hh": 2.242
+      },
+      "weeks_53_78": {
+        "weeks": "53-78",
+        "sales_per_week": 88026.1,
+        "active_hh_per_week": 1337.8,
+        "baskets_per_week": 3024.5,
+        "avg_basket_weighted": 29.1,
+        "baskets_per_active_hh": 2.261
+      },
+      "weeks_79_102": {
+        "weeks": "79-102",
+        "sales_per_week": 89816.34,
+        "active_hh_per_week": 1334.9,
+        "baskets_per_week": 2912.1,
+        "avg_basket_weighted": 30.84,
+        "baskets_per_active_hh": 2.182
+      },
+      "year1_1_52": {
+        "weeks": "1-52",
+        "sales_per_week": 69484.46,
+        "active_hh_per_week": 1099.2,
+        "baskets_per_week": 2460.7,
+        "avg_basket_weighted": 28.24,
+        "baskets_per_active_hh": 2.239
+      },
+      "year2_53_102": {
+        "weeks": "53-102",
+        "sales_per_week": 88885.42,
+        "active_hh_per_week": 1336.4,
+        "baskets_per_week": 2970.6,
+        "avg_basket_weighted": 29.92,
+        "baskets_per_active_hh": 2.223
+      }
+    },
+    "peak_sales_week": {
+      "week_no": 92.0,
+      "sales": 113192.87
+    },
+    "week_102_note": "Final week may be partial/seasonal; stable-period comparisons use multi-week averages."
+  },
+  "decomposition": {
+    "naive_year1_vs_year2_ALL_households": {
+      "period_a": {
+        "weeks": "1-52",
+        "sales_per_week": 69484.4644,
+        "active_hh_per_week": 1099.1538,
+        "baskets_per_week": 2460.6923,
+        "avg_basket": 28.2378,
+        "baskets_per_active_hh": 2.2387
+      },
+      "period_b": {
+        "weeks": "53-102",
+        "sales_per_week": 88885.4186,
+        "active_hh_per_week": 1336.4,
+        "baskets_per_week": 2970.56,
+        "avg_basket": 29.9221,
+        "baskets_per_active_hh": 2.2228
+      },
+      "pct_change": {
+        "sales_per_week": 27.9213,
+        "active_hh_per_week": 21.5844,
+        "baskets_per_week": 20.7205,
+        "avg_basket": 5.9648,
+        "baskets_per_active_hh": -0.7106
+      },
+      "log_contribution_pct": {
+        "active_hh_per_week": 79.3676,
+        "baskets_per_active_hh": -2.8959,
+        "avg_basket": 23.5283
+      },
+      "households_in_scope": 2500
+    },
+    "stable_27_52_vs_79_102_ALL": {
+      "period_a": {
+        "weeks": "27-52",
+        "sales_per_week": 84745.18,
+        "active_hh_per_week": 1298.6538,
+        "baskets_per_week": 2911.5385,
+        "avg_basket": 29.1067,
+        "baskets_per_active_hh": 2.242
+      },
+      "period_b": {
+        "weeks": "79-102",
+        "sales_per_week": 89816.3417,
+        "active_hh_per_week": 1334.875,
+        "baskets_per_week": 2912.125,
+        "avg_basket": 30.8422,
+        "baskets_per_active_hh": 2.1816
+      },
+      "pct_change": {
+        "sales_per_week": 5.984,
+        "active_hh_per_week": 2.7891,
+        "baskets_per_week": 0.0201,
+        "avg_basket": 5.9627,
+        "baskets_per_active_hh": -2.6939
+      },
+      "log_contribution_pct": {
+        "active_hh_per_week": 47.3337,
+        "baskets_per_active_hh": -46.9871,
+        "avg_basket": 99.6534
+      },
+      "households_in_scope": 2500
+    },
+    "stable_entered_by_week26_only": {
+      "period_a": {
+        "weeks": "27-52",
+        "sales_per_week": 84734.7485,
+        "active_hh_per_week": 1298.2308,
+        "baskets_per_week": 2911.0769,
+        "avg_basket": 29.1077,
+        "baskets_per_active_hh": 2.2423
+      },
+      "period_b": {
+        "weeks": "79-102",
+        "sales_per_week": 89719.5808,
+        "active_hh_per_week": 1332.7917,
+        "baskets_per_week": 2909.5417,
+        "avg_basket": 30.8363,
+        "baskets_per_active_hh": 2.183
+      },
+      "pct_change": {
+        "sales_per_week": 5.8829,
+        "active_hh_per_week": 2.6622,
+        "baskets_per_week": -0.0527,
+        "avg_basket": 5.9387,
+        "baskets_per_active_hh": -2.6445
+      },
+      "log_contribution_pct": {
+        "active_hh_per_week": 45.9619,
+        "baskets_per_active_hh": -46.8848,
+        "avg_basket": 100.9228
+      },
+      "households_in_scope": 2494
+    },
+    "stable_active_in_both_periods_only": {
+      "period_a": {
+        "weeks": "27-52",
+        "sales_per_week": 84097.9762,
+        "active_hh_per_week": 1284.5385,
+        "baskets_per_week": 2885.6923,
+        "avg_basket": 29.1431,
+        "baskets_per_active_hh": 2.2465
+      },
+      "period_b": {
+        "weeks": "79-102",
+        "sales_per_week": 88542.9,
+        "active_hh_per_week": 1308.75,
+        "baskets_per_week": 2863.6667,
+        "avg_basket": 30.9194,
+        "baskets_per_active_hh": 2.1881
+      },
+      "pct_change": {
+        "sales_per_week": 5.2854,
+        "active_hh_per_week": 1.8848,
+        "baskets_per_week": -0.7633,
+        "avg_basket": 6.0952,
+        "baskets_per_active_hh": -2.5991
+      },
+      "log_contribution_pct": {
+        "active_hh_per_week": 36.255,
+        "baskets_per_active_hh": -51.1313,
+        "avg_basket": 114.8763
+      },
+      "households_in_scope": 2335
+    },
+    "note": "Naive year1 includes panel ramp-up (households entering), so it overstates growth. Stable/balanced rows are the defensible comparison; active-in-both selects survivors and is a sensitivity only."
+  },
+  "inactivity": {
+    "last_basket_week_median": 101.0,
+    "inactive_sensitivity": {
+      "no_basket_final_4w": {
+        "households": 509,
+        "pct_of_2500": 20.4
+      },
+      "no_basket_final_8w": {
+        "households": 291,
+        "pct_of_2500": 11.6
+      },
+      "no_basket_final_13w": {
+        "households": 174,
+        "pct_of_2500": 7.0
+      },
+      "no_basket_final_26w": {
+        "households": 68,
+        "pct_of_2500": 2.7
+      },
+      "no_basket_final_52w": {
+        "households": 21,
+        "pct_of_2500": 0.8
+      }
+    },
+    "gap_days_between_baskets": {
+      "median": 2.0,
+      "p75": 6.0,
+      "p90": 12.0,
+      "p95": 20.0,
+      "share_gaps_over_28d_pct": 2.8,
+      "share_gaps_over_56d_pct": 0.9
+    },
+    "households_with_any_gap_over_56d_pct": 49.8,
+    "baskets_per_household": {
+      "median": 79.0,
+      "mean": 110.6,
+      "p90": 229.1
+    },
+    "note": "Frequent-shopper panel: 'going inactive' in-window only; households may shop elsewhere or return after week 102. Not churn."
+  },
+  "discounts": {
+    "overall": {
+      "sales_value": 8057463.08,
+      "shelf_value": 9463373.74,
+      "retail_disc_mag": 1398334.84,
+      "coupon_disc_mag": 42611.54,
+      "coupon_match_disc_mag": 7575.81,
+      "total_discount_mag": 1448522.19,
+      "discount_depth_pct_of_shelf": 15.2,
+      "retailer_funded_depth_pct_of_shelf": 14.86,
+      "share_lines_any_discount_pct": 50.8,
+      "share_lines_retail_disc_pct": 50.2,
+      "share_lines_coupon_disc_pct": 1.4,
+      "share_lines_coupon_match_pct": 0.67
+    },
+    "stable_27_52": {
+      "sales_value": 2203374.68,
+      "shelf_value": 2583959.89,
+      "retail_disc_mag": 378290.34,
+      "coupon_disc_mag": 10756.96,
+      "coupon_match_disc_mag": 2294.87,
+      "total_discount_mag": 391342.17,
+      "discount_depth_pct_of_shelf": 15.05,
+      "retailer_funded_depth_pct_of_shelf": 14.73,
+      "share_lines_any_discount_pct": 50.0,
+      "share_lines_retail_disc_pct": 49.4,
+      "share_lines_coupon_disc_pct": 1.4,
+      "share_lines_coupon_match_pct": 0.74
+    },
+    "stable_79_102": {
+      "sales_value": 2155592.2,
+      "shelf_value": 2517995.6,
+      "retail_disc_mag": 360117.79,
+      "coupon_disc_mag": 12299.46,
+      "coupon_match_disc_mag": 2285.61,
+      "total_discount_mag": 374702.86,
+      "discount_depth_pct_of_shelf": 14.75,
+      "retailer_funded_depth_pct_of_shelf": 14.39,
+      "share_lines_any_discount_pct": 51.8,
+      "share_lines_retail_disc_pct": 51.0,
+      "share_lines_coupon_disc_pct": 1.58,
+      "share_lines_coupon_match_pct": 0.77
+    },
+    "share_baskets_any_discount_pct": 83.6,
+    "note": "Depth = discount magnitude / shelf_value. Manufacturer coupon_disc is reimbursed to the retailer; retailer-funded depth excludes it. No costs, so depth is not margin impact."
+  },
+  "rfm": {
+    "segment_definitions_priority_order": [
+      "1 Lapsing/inactive: recency >=13 weeks",
+      "2 High-value loyal: monetary quintile 5 and frequency quintile >=4",
+      "3 Deal-seeking: household discount depth >= 80th percentile (19.76%)",
+      "4 Loyal regular: frequency quintile >=3 and recency <=4 weeks",
+      "5 Occasional/other active: remainder"
+    ],
+    "segments": [
+      {
+        "segment": "High-value loyal",
+        "households": 456,
+        "monetary": 3976524.82,
+        "frequency": 117713,
+        "median_recency_wk": 0.0,
+        "median_avg_basket": 37.12,
+        "median_discount_depth_pct": 14.14,
+        "pct_households": 18.24,
+        "pct_sales": 49.35,
+        "sales_per_household": 8720.45
+      },
+      {
+        "segment": "Loyal regular",
+        "households": 782,
+        "monetary": 2355607.76,
+        "frequency": 96499,
+        "median_recency_wk": 0.0,
+        "median_avg_basket": 24.7,
+        "median_discount_depth_pct": 14.47,
+        "pct_households": 31.28,
+        "pct_sales": 29.24,
+        "sales_per_household": 3012.29
+      },
+      {
+        "segment": "Occasional / other active",
+        "households": 696,
+        "monetary": 836801.81,
+        "frequency": 25651,
+        "median_recency_wk": 2.0,
+        "median_avg_basket": 27.77,
+        "median_discount_depth_pct": 13.67,
+        "pct_households": 27.84,
+        "pct_sales": 10.39,
+        "sales_per_household": 1202.3
+      },
+      {
+        "segment": "Deal-seeking (top-quintile discount depth)",
+        "households": 392,
+        "monetary": 728320.8,
+        "frequency": 30396,
+        "median_recency_wk": 1.0,
+        "median_avg_basket": 23.92,
+        "median_discount_depth_pct": 22.66,
+        "pct_households": 15.68,
+        "pct_sales": 9.04,
+        "sales_per_household": 1857.96
+      },
+      {
+        "segment": "Lapsing / inactive (no basket final 13w)",
+        "households": 174,
+        "monetary": 160207.89,
+        "frequency": 6225,
+        "median_recency_wk": 22.0,
+        "median_avg_basket": 23.53,
+        "median_discount_depth_pct": 15.2,
+        "pct_households": 6.96,
+        "pct_sales": 1.99,
+        "sales_per_household": 920.74
+      }
+    ],
+    "monetary_quintiles": [
+      {
+        "M_score": 1,
+        "households": 500,
+        "monetary": 199216.92,
+        "pct_sales": 2.47
+      },
+      {
+        "M_score": 2,
+        "households": 500,
+        "monetary": 588156.09,
+        "pct_sales": 7.3
+      },
+      {
+        "M_score": 3,
+        "households": 500,
+        "monetary": 1088713.41,
+        "pct_sales": 13.51
+      },
+      {
+        "M_score": 4,
+        "households": 500,
+        "monetary": 1907188.41,
+        "pct_sales": 23.67
+      },
+      {
+        "M_score": 5,
+        "households": 500,
+        "monetary": 4274188.25,
+        "pct_sales": 53.05
+      }
+    ],
+    "top10pct_households_share_of_sales_pct": 34.3,
+    "median_household_monetary_102w": 2157.75,
+    "median_household_avg_basket": 27.42
+  },
+  "demographics": {
+    "coverage_households": 801,
+    "coverage_pct": 32.0,
+    "fields": [
+      "classification_1",
+      "classification_2",
+      "classification_3",
+      "HOMEOWNER_DESC",
+      "classification_5",
+      "classification_4",
+      "KID_CATEGORY_DESC",
+      "household_key"
+    ],
+    "note": "Official file anonymises fields as classification_1..5 (+HOMEOWNER_DESC, KID_CATEGORY_DESC) with meaningful ordering only. Any demographic cut must state 801/2,500 coverage and avoid naming the underlying attribute."
+  },
+  "campaigns": {
+    "campaigns_total": 30,
+    "exposures_household_campaign": 7208,
+    "households_ever_exposed": 1584,
+    "households_never_exposed": 916,
+    "median_campaigns_per_exposed_household": 4.0,
+    "coupon_redemptions": 2318,
+    "households_ever_redeemed": 434,
+    "by_type": [
+      {
+        "description": "TypeA",
+        "campaigns": 5,
+        "exposures": 3979,
+        "redemptions": 1791,
+        "redeeming_households": 635,
+        "redeeming_share_of_exposures_pct": 15.96
+      },
+      {
+        "description": "TypeB",
+        "campaigns": 19,
+        "exposures": 2655,
+        "redemptions": 454,
+        "redeeming_households": 210,
+        "redeeming_share_of_exposures_pct": 7.91
+      },
+      {
+        "description": "TypeC",
+        "campaigns": 6,
+        "exposures": 574,
+        "redemptions": 73,
+        "redeeming_households": 44,
+        "redeeming_share_of_exposures_pct": 7.67
+      }
+    ],
+    "association_summary": [
+      {
+        "window": "pre_28d",
+        "group": "exposed",
+        "campaigns_included": 30.0,
+        "household_campaign_obs": 7208.0,
+        "sales_per_hh_per_week": 66.672,
+        "trips_per_hh_per_week": 2.082,
+        "active_share_pct": 96.712
+      },
+      {
+        "window": "pre_28d",
+        "group": "not_exposed",
+        "campaigns_included": 30.0,
+        "household_campaign_obs": 67792.0,
+        "sales_per_hh_per_week": 31.695,
+        "trips_per_hh_per_week": 1.092,
+        "active_share_pct": 78.256
+      },
+      {
+        "window": "during",
+        "group": "exposed",
+        "campaigns_included": 29.0,
+        "household_campaign_obs": 7108.0,
+        "sales_per_hh_per_week": 66.83,
+        "trips_per_hh_per_week": 2.044,
+        "active_share_pct": 97.876
+      },
+      {
+        "window": "during",
+        "group": "not_exposed",
+        "campaigns_included": 29.0,
+        "household_campaign_obs": 65392.0,
+        "sales_per_hh_per_week": 32.213,
+        "trips_per_hh_per_week": 1.099,
+        "active_share_pct": 84.076
+      },
+      {
+        "window": "post_1_28d",
+        "group": "exposed",
+        "campaigns_included": 25.0,
+        "household_campaign_obs": 6477.0,
+        "sales_per_hh_per_week": 62.78,
+        "trips_per_hh_per_week": 1.963,
+        "active_share_pct": 95.229
+      },
+      {
+        "window": "post_1_28d",
+        "group": "not_exposed",
+        "campaigns_included": 25.0,
+        "household_campaign_obs": 56023.0,
+        "sales_per_hh_per_week": 32.436,
+        "trips_per_hh_per_week": 1.106,
+        "active_share_pct": 78.409
+      },
+      {
+        "window": "post_29_56d",
+        "group": "exposed",
+        "campaigns_included": 23.0,
+        "household_campaign_obs": 6136.0,
+        "sales_per_hh_per_week": 62.539,
+        "trips_per_hh_per_week": 1.923,
+        "active_share_pct": 95.013
+      },
+      {
+        "window": "post_29_56d",
+        "group": "not_exposed",
+        "campaigns_included": 23.0,
+        "household_campaign_obs": 51364.0,
+        "sales_per_hh_per_week": 32.414,
+        "trips_per_hh_per_week": 1.113,
+        "active_share_pct": 78.578
+      }
+    ],
+    "exposed_minus_not_exposed_sales_per_hh_week": {
+      "during": 34.62,
+      "post_1_28d": 30.34,
+      "post_29_56d": 30.13,
+      "pre_28d": 34.98
+    },
+    "note": "Targeted, not randomised. Exposed households differ at baseline (see pre_28d), so during/post gaps are associations, not campaign effects. TypeA households received 16 coupons from a pool (which 16 is not in the data), so redemption is reported per exposed household, not per coupon received."
+  },
+  "basket_composition": {
+    "stable_27_52": {
+      "lines_per_basket": 9.481,
+      "sales_per_line": 3.07,
+      "shelf_per_line": 3.6
+    },
+    "stable_79_102": {
+      "lines_per_basket": 9.753,
+      "sales_per_line": 3.162,
+      "shelf_per_line": 3.694
+    },
+    "pct_change_79_102_vs_27_52": {
+      "lines_per_basket": 2.87,
+      "sales_per_line": 3.0,
+      "shelf_per_line": 2.61
+    }
+  }
+}

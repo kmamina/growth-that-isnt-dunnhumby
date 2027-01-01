@@ -1,0 +1,4 @@
+scope,sales_value,shelf_value,retail_disc_mag,coupon_disc_mag,coupon_match_disc_mag,total_discount_mag,discount_depth_pct_of_shelf,retailer_funded_depth_pct_of_shelf,share_lines_any_discount_pct,share_lines_retail_disc_pct,share_lines_coupon_disc_pct,share_lines_coupon_match_pct
+overall,8057463.08,9463373.74,1398334.84,42611.54,7575.81,1448522.19,15.2,14.86,50.8,50.2,1.4,0.67
+stable_27_52,2203374.68,2583959.89,378290.34,10756.96,2294.87,391342.17,15.05,14.73,50.0,49.4,1.4,0.74
+stable_79_102,2155592.2,2517995.6,360117.79,12299.46,2285.61,374702.86,14.75,14.39,51.8,51.0,1.58,0.77
