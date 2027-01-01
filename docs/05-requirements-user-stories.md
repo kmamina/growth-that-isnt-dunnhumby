@@ -28,7 +28,7 @@ acceptance values reconcile to `../results/results.json`.
 |---|---|
 | NFR-01 | **Reconciliation:** dashboard totals equal source — sales $8,057,463.08, baskets 276,484, households 2,500, lines 2,595,732 — verified by UAT (`07-uat-scenarios.md`) before sharing |
 | NFR-02 | **Data protection / terms:** raw CSVs stay local in `data/raw/` (gitignored); no PBIX with embedded raw data is published — screenshots/aggregates/build instructions only (no redistribution licence) |
-| NFR-03 | **Honest labelling:** every page carries "Independent case study — real anonymised data, frequent shoppers only"; no causal campaign language; discount depth never labelled margin/profitability; "going inactive", not churn (those words only in negated caveats) |
+| NFR-03 | **Honest labelling:** every page carries "Independent case study — real anonymised data, frequent shoppers only"; no causal campaign language; discount depth never labelled margin/profitability; "going inactive", not churn |
 | NFR-04 | **Performance:** `causal_data.csv` (36,786,524 rows) excluded unless a display/mailer page is built, and then filtered to needed weeks first |
 | NFR-05 | **Definitions single-sourced:** measures implement `04-…` formulas exactly (shelf value, customer paid, depth on shelf_value > 0 lines, basket = household + basket_id) |
 | NFR-06 | **Accessibility/readability:** caveats as visible text (not tooltips only); colour not the sole carrier of meaning on the panel-entry shading |

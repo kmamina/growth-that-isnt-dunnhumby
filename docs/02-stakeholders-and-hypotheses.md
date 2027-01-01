@@ -54,7 +54,7 @@ Verdicts and evidence are in `06-traceability-matrix.md`.
 2. Campaigns targeted → "associated with" only; pre-period baseline always
    shown next to during/post figures.
 3. No costs → sales after discounts and discount depth only; never margin or
-   profitability (words used only in this negated sense).
+   profitability.
 4. Demographics: 801/2,500 (32.0%) coverage stated wherever used; anonymised
    `classification_1..5` fields are never named as real attributes.
 5. Growth claims use stable/balanced periods; the naive +27.9% is labelled

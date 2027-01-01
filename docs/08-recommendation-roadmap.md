@@ -5,8 +5,7 @@ Prioritised recommendations tied to evidence in `../results/results.json`
 anonymised data; frequent shoppers only. Language rules throughout:
 campaigns are *associated with* outcomes (targeted, not randomised);
 households *go inactive* (no churn/exit claim); discount depth is reported
-without any margin/profitability claim (no cost data — those words appear
-only in this negated sense).
+without any margin/profitability claim (no cost data).
 
 ## Recommendations
 

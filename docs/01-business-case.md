@@ -72,10 +72,9 @@ targeted (non-randomised) campaign data can support.
 - **New/one-time buyers and market-level growth:** the panel is frequent
   shoppers only; nothing here generalises to all shoppers.
 - **"Churn" as an exit claim:** households may shop elsewhere or return after
-  week 102, so the project says *going inactive* in-window only (the word
-  churn appears in these docs only in this negated/limitation sense).
-- **Margin or profitability:** no cost data exist (both words appear only to
-  say they cannot be computed). Only sales after discounts and discount
+  week 102, so the project says *going inactive* in-window only.
+- **Margin or profitability:** no cost data exist, so they cannot be
+  computed. Only sales after discounts and discount
   depth are reported.
 - **Causal campaign effects:** campaigns were targeted, not randomised; only
   associations are reported. Customer lifetime value (CLV) and
@@ -96,7 +95,7 @@ targeted (non-randomised) campaign data can support.
 |---|---|---|
 | S1 | Every published number matches `results.json` exactly (display rounding noted where used) | Grep/consistency pass over `docs/`, `README.md`, `reports/`; SQL verification file |
 | S2 | Growth is reported only on stable/balanced comparisons; +27.9% appears only as the panel-entry trap | Docs review; traceability matrix H1 |
-| S3 | No causal campaign claim, no margin/profitability claim, no churn claim (negated/limitation mentions only) | Keyword grep with context review |
+| S3 | No causal campaign, margin/profitability or churn claims | Document review |
 | S4 | Each hypothesis has a verdict (supported / not supported / reframed) tied to exact evidence | `06-traceability-matrix.md` |
 | S5 | Dashboard/alert requirements are testable, with acceptance criteria and UAT cases reconciling to source totals ($8,057,463.08 sales; 276,484 baskets; 2,500 households) | `05-requirements-user-stories.md`, `07-uat-scenarios.md` |
 | S6 | A reader can reproduce results from the official dunnhumby download without the raw data being in the repo/zip | README reproduction steps; `.gitignore` excludes `data/raw/` |

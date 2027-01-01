@@ -78,7 +78,7 @@ $42,611.54; retail discount $1,398,334.84 on 50.2% of lines; coupon-match
 $7,575.81 on 0.67%). 50.8% of lines and 83.6% of baskets carry some
 discount. Depth **fell** 15.05% → 14.75% between stable periods
 (retailer-funded 14.73% → 14.39%). No cost data exist: depth says nothing
-about margin/profitability (negated use only). **Implication (R3):** hold
+about margin/profitability. **Implication (R3):** hold
 discount discipline; govern retailer-funded depth separately.
 
 ## 5. Finding 4 — campaigns are associated with heavy shoppers, not shown to create them (H4, H5)

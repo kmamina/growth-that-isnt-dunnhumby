@@ -60,8 +60,7 @@ found, so you must download them yourself:
 - **Not bought with deeper discounting:** discount depth 15.2% of shelf
   value overall (retailer-funded 14.86%; 83.6% of baskets discounted), and
   depth *fell* 15.05% → 14.75% between stable periods. No cost data exist,
-  so depth is never a margin/profitability measure (words used only in this
-  negated sense).
+  so depth is not a margin/profitability measure.
 - **Campaigns: association, dominated by targeting.** 30 campaigns, 7,208
   exposures, 1,584 households exposed, 2,318 redemptions. Exposed
   households already spent $66.67 vs $31.70/household/week (~2.1×) in the
